@@ -16,6 +16,8 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-      - name: Run validations
+      - name: Run tests
+        run: pytest -q
+      - name: Validate clusters fixture
         run: |
-          python -m src.validate_clusters --clusters data/sample_clusters.csv || echo "Selector data not present, skipping"
+          python -m src.validate_clusters --clusters data/sample_clusters.csv
