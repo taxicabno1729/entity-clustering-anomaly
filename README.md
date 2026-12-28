@@ -4,6 +4,13 @@ Build a wallet/account graph from transaction data, cluster entities (NetworkX
 greedy-modularity communities), compute graph features (degree, cluster size,
 volume) and score anomalies with IsolationForest (mapped to 0–100).
 
+## Live demo
+
+- **Dashboard:** https://entity-clustering-anomaly.onrender.com — upload `data/sample_transactions.csv` and click **Run Pipeline**.
+- **Scoring API:** https://entity-clustering-anomaly-api.onrender.com/docs (`GET /health`, `POST /score` with `{"wallet_address": "0x..."}`).
+
+Both run on Render's free plan and sleep when idle, so the first load can take 30–60 s.
+
 ## Quick Start
 
 ```bash
