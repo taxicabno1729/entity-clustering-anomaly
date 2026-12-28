@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: entity-clustering-anomaly
+    env: docker
+    repo: https://github.com/taxicabno1729/entity-clustering-anomaly
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./
+    plan: free
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+  - type: web
+    name: entity-clustering-anomaly-api
+    env: docker
+    repo: https://github.com/taxicabno1729/entity-clustering-anomaly
+    branch: main
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: ./
+    plan: free
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    healthCheckPath: /health
+    autoDeploy: true
